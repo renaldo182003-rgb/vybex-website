@@ -40,6 +40,10 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .hidden{display:none!important}.small{font-size:.78rem;color:var(--muted)}
 @media(max-width:760px){.links{display:none}.nav{height:64px}.hero{padding:58px 0 42px}.grid{grid-template-columns:repeat(2,1fr)}.section-head{align-items:start;flex-direction:column}.search{max-width:none}.split{grid-template-columns:1fr}}
 @media(max-width:460px){.wrap{width:min(100% - 26px,1120px)}.grid{grid-template-columns:1fr}.art{height:125px}.actions .outline{display:none}.hero-buttons>*{width:100%;text-align:center}}
+
+label{display:block;color:var(--muted);font-size:.9rem}
+#accountForm button{margin:6px 8px 0 0}
+#accountMessage{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -56,14 +60,38 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <p class="small" data-i18n="ageDisclaimer">This demo age screen is not a legally sufficient age-verification system.</p>
   </div>
 </div>
+
+<div id="accountModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+  <div class="dialog">
+    <button id="closeAccount" class="outline" type="button" style="float:right">✕</button>
+    <p class="eyebrow">VYBEX ACCOUNT</p>
+    <h2 id="accountTitle">Create your account</h2>
+    <p id="accountIntro">Register with your email. Email confirmation is enabled.</p>
+    <form id="accountForm">
+      <label for="accountType">Account type</label>
+      <select id="accountType" required style="display:block;width:100%;margin:6px 0 14px;padding:11px;background:#211a2c;color:white;border:1px solid #352941;border-radius:10px">
+        <option value="fan">Fan</option><option value="creator">Creator (application)</option>
+      </select>
+      <label for="accountEmail">Email</label>
+      <input id="accountEmail" type="email" autocomplete="email" required style="display:block;width:100%;margin:6px 0 14px;padding:11px;background:#211a2c;color:white;border:1px solid #352941;border-radius:10px">
+      <label for="accountPassword">Password</label>
+      <input id="accountPassword" type="password" autocomplete="new-password" minlength="8" required style="display:block;width:100%;margin:6px 0 14px;padding:11px;background:#211a2c;color:white;border:1px solid #352941;border-radius:10px">
+      <button class="primary" id="accountSubmit" type="submit">Create account</button>
+      <button class="outline" id="switchMode" type="button">Already have an account? Sign in</button>
+    </form>
+    <p id="accountMessage" role="status" aria-live="polite"></p>
+    <p class="small">Creator selection is only an application preference. It does not grant creator privileges or verify age, identity or consent.</p>
+  </div>
+</div>
+
 <header>
   <div class="wrap nav">
     <a class="brand" href="#">VYBE<span>X</span></a>
     <nav class="links"><a href="#discover" data-i18n="navDiscover">Discover</a><a href="#creators" data-i18n="navCreators">For creators</a><a href="#safety" data-i18n="navSafety">Safety</a></nav>
     <div class="actions">
       <select class="lang" id="language" aria-label="Language"><option value="en">EN</option><option value="pt">PT</option></select>
-      <a class="outline" href="#creators" data-i18n="signIn">Sign in</a>
-      <a class="primary" href="#creators" data-i18n="join">Join VYBEX</a>
+      <button class="outline" id="openSignIn" type="button" data-i18n="signIn">Sign in</button>
+      <button class="primary" id="openSignUp" type="button" data-i18n="join">Join VYBEX</button>
     </div>
   </div>
 </header>
@@ -87,7 +115,7 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <article class="card" data-name="Jordan Lee"><div class="art">JL</div><div class="card-body"><h3>Jordan Lee</h3><div class="meta" data-i18n="sampleProfile">Sample profile · Not a real creator</div><span class="tag" data-i18n="verifiedBadge">Verification required</span></div></article>
         <article class="card" data-name="Taylor Silva"><div class="art">TS</div><div class="card-body"><h3>Taylor Silva</h3><div class="meta" data-i18n="sampleProfile">Sample profile · Not a real creator</div><span class="tag" data-i18n="verifiedBadge">Verification required</span></div></article>
       </div>
-      <p class="small" style="margin-top:14px" data-i18n="demoNote">These are fictional placeholders. No user accounts, uploads or video hosting are connected.</p>
+      <p class="small" style="margin-top:14px" data-i18n="demoNote">These are fictional placeholders. Email registration and sign-in are connected. Creator approval, age checks, uploads and video hosting are not yet implemented.</p>
     </div>
   </section>
   <section id="creators">
@@ -100,8 +128,8 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <footer><div class="wrap foot"><div><strong>VYBEX</strong><div data-i18n="footerLine">A responsible platform concept for verified adults.</div></div><div>Privacy · Terms · Report content</div><div>© 2026 VYBEX — concept prototype</div></div></footer>
 <script>
 const copy={
-en:{ageLabel:"AGE-RESTRICTED CONCEPT",ageTitle:"Are you 18 or older?",ageText:"This prototype is intended only for adults. No explicit content is displayed or hosted here.",yes:"Yes, I am 18+",no:"No, leave",ageDisclaimer:"This demo age screen is not a legally sufficient age-verification system.",navDiscover:"Discover",navCreators:"For creators",navSafety:"Safety",signIn:"Sign in",join:"Join VYBEX",verified:"Verified adults only",heroEyebrow:"THE CREATOR COMMUNITY",heroTitle:'Discover. Connect.<br><span style="color:var(--lav)">Create.</span>',heroText:"A premium space concept for verified adult creators to build an audience, share their work and connect with fans — with consent and safety at the centre.",explore:"Explore creators",become:"Become a creator",discoverEyebrow:"COMMUNITY",discoverTitle:"Discover creators",discoverSub:"Sample profiles for the visual prototype.",sampleProfile:"Sample profile · Not a real creator",verifiedBadge:"Verification required",demoNote:"These are fictional placeholders. No user accounts, uploads or video hosting are connected.",creatorTitle:"For creators",creatorText:"Build your profile, grow your community and manage your content in one place. Creator onboarding will open after identity, age and consent checks are implemented.",expressInterest:"Express interest",safetyTitle:"Safety by design",safetyText:"The platform must verify every performer is an adult, document consent and distribution rights, review uploads, handle reports and provide fast removal processes.",safetyTag:"Required before launch",footerLine:"A responsible platform concept for verified adults."},
-pt:{ageLabel:"CONCEITO COM RESTRIÇÃO ETÁRIA",ageTitle:"Tens 18 anos ou mais?",ageText:"Este protótipo destina-se apenas a adultos. Não apresenta nem aloja conteúdo explícito.",yes:"Sim, tenho 18+",no:"Não, sair",ageDisclaimer:"Este ecrã demonstrativo não constitui um sistema legalmente suficiente de verificação de idade.",navDiscover:"Descobrir",navCreators:"Para criadores",navSafety:"Segurança",signIn:"Entrar",join:"Juntar-me à VYBEX",verified:"Apenas adultos verificados",heroEyebrow:"A COMUNIDADE DE CRIADORES",heroTitle:'Descobre. Liga-te.<br><span style="color:var(--lav)">Cria.</span>',heroText:"Um conceito de espaço premium para criadores adultos verificados criarem audiência, partilharem o seu trabalho e ligarem-se aos fãs — com consentimento e segurança no centro.",explore:"Explorar criadores",become:"Tornar-me criador",discoverEyebrow:"COMUNIDADE",discoverTitle:"Descobrir criadores",discoverSub:"Perfis de exemplo para o protótipo visual.",sampleProfile:"Perfil de exemplo · Não é uma pessoa real",verifiedBadge:"Verificação necessária",demoNote:"Estes perfis são fictícios. Não existem contas, carregamentos ou alojamento de vídeos ligados.",creatorTitle:"Para criadores",creatorText:"Cria o teu perfil, desenvolve a tua comunidade e gere o teu conteúdo num só lugar. O registo de criadores será aberto depois de implementar verificações de identidade, idade e consentimento.",expressInterest:"Manifestar interesse",safetyTitle:"Segurança desde a concepção",safetyText:"A plataforma terá de confirmar que todos os participantes são adultos, documentar consentimento e direitos de distribuição, rever carregamentos, tratar denúncias e permitir remoções rápidas.",safetyTag:"Obrigatório antes do lançamento",footerLine:"Um conceito de plataforma responsável para adultos verificados."}
+en:{ageLabel:"AGE-RESTRICTED CONCEPT",ageTitle:"Are you 18 or older?",ageText:"This prototype is intended only for adults. No explicit content is displayed or hosted here.",yes:"Yes, I am 18+",no:"No, leave",ageDisclaimer:"This demo age screen is not a legally sufficient age-verification system.",navDiscover:"Discover",navCreators:"For creators",navSafety:"Safety",signIn:"Sign in",join:"Join VYBEX",verified:"Verified adults only",heroEyebrow:"THE CREATOR COMMUNITY",heroTitle:'Discover. Connect.<br><span style="color:var(--lav)">Create.</span>',heroText:"A premium space concept for verified adult creators to build an audience, share their work and connect with fans — with consent and safety at the centre.",explore:"Explore creators",become:"Become a creator",discoverEyebrow:"COMMUNITY",discoverTitle:"Discover creators",discoverSub:"Sample profiles for the visual prototype.",sampleProfile:"Sample profile · Not a real creator",verifiedBadge:"Verification required",demoNote:"These are fictional placeholders. Email registration and sign-in are connected. Creator approval, age checks, uploads and video hosting are not yet implemented.",creatorTitle:"For creators",creatorText:"Build your profile, grow your community and manage your content in one place. Creator onboarding will open after identity, age and consent checks are implemented.",expressInterest:"Express interest",safetyTitle:"Safety by design",safetyText:"The platform must verify every performer is an adult, document consent and distribution rights, review uploads, handle reports and provide fast removal processes.",safetyTag:"Required before launch",footerLine:"A responsible platform concept for verified adults."},
+pt:{ageLabel:"CONCEITO COM RESTRIÇÃO ETÁRIA",ageTitle:"Tens 18 anos ou mais?",ageText:"Este protótipo destina-se apenas a adultos. Não apresenta nem aloja conteúdo explícito.",yes:"Sim, tenho 18+",no:"Não, sair",ageDisclaimer:"Este ecrã demonstrativo não constitui um sistema legalmente suficiente de verificação de idade.",navDiscover:"Descobrir",navCreators:"Para criadores",navSafety:"Segurança",signIn:"Entrar",join:"Juntar-me à VYBEX",verified:"Apenas adultos verificados",heroEyebrow:"A COMUNIDADE DE CRIADORES",heroTitle:'Descobre. Liga-te.<br><span style="color:var(--lav)">Cria.</span>',heroText:"Um conceito de espaço premium para criadores adultos verificados criarem audiência, partilharem o seu trabalho e ligarem-se aos fãs — com consentimento e segurança no centro.",explore:"Explorar criadores",become:"Tornar-me criador",discoverEyebrow:"COMUNIDADE",discoverTitle:"Descobrir criadores",discoverSub:"Perfis de exemplo para o protótipo visual.",sampleProfile:"Perfil de exemplo · Não é uma pessoa real",verifiedBadge:"Verificação necessária",demoNote:"Estes perfis são fictícios. O registo e a entrada por email estão ligados. A aprovação de criadores, verificação de idade, carregamentos e alojamento de vídeos ainda não estão implementados.",creatorTitle:"Para criadores",creatorText:"Cria o teu perfil, desenvolve a tua comunidade e gere o teu conteúdo num só lugar. O registo de criadores será aberto depois de implementar verificações de identidade, idade e consentimento.",expressInterest:"Manifestar interesse",safetyTitle:"Segurança desde a concepção",safetyText:"A plataforma terá de confirmar que todos os participantes são adultos, documentar consentimento e direitos de distribuição, rever carregamentos, tratar denúncias e permitir remoções rápidas.",safetyTag:"Obrigatório antes do lançamento",footerLine:"Um conceito de plataforma responsável para adultos verificados."}
 };
 const lang=document.getElementById('language');
 function setLang(v){document.documentElement.lang=v;document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(copy[v][k])el.innerHTML=copy[v][k]});document.getElementById('search').placeholder=v==='pt'?'Pesquisar criadores...':'Search creators...'}
@@ -110,4 +138,82 @@ document.getElementById('yes18').addEventListener('click',()=>document.getElemen
 document.getElementById('no18').addEventListener('click',()=>{document.querySelector('.dialog').innerHTML='<h2>Access unavailable</h2><p>This concept is intended for adults only.</p>'});
 document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#creatorGrid .card').forEach(c=>c.style.display=c.dataset.name.toLowerCase().includes(q)?'':'none')});
 </script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://wwsqlzrdmxbwfrqucqhx.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable__LpWXlUhwqMvBPeW-mbJOg_g59uPIZ7";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+const accountModal = document.getElementById("accountModal");
+const accountForm = document.getElementById("accountForm");
+const accountTitle = document.getElementById("accountTitle");
+const accountIntro = document.getElementById("accountIntro");
+const accountSubmit = document.getElementById("accountSubmit");
+const switchMode = document.getElementById("switchMode");
+const accountMessage = document.getElementById("accountMessage");
+let accountMode = "signup";
+
+function showAccount(mode) {
+  accountMode = mode;
+  accountModal.classList.remove("hidden");
+  accountMessage.textContent = "";
+  accountTitle.textContent = mode === "signup" ? "Create your account" : "Sign in to VYBEX";
+  accountIntro.textContent = mode === "signup"
+    ? "Register with your email. Check your inbox to confirm your address."
+    : "Enter the email and password associated with your account.";
+  accountSubmit.textContent = mode === "signup" ? "Create account" : "Sign in";
+  switchMode.textContent = mode === "signup"
+    ? "Already have an account? Sign in"
+    : "New to VYBEX? Create an account";
+  document.getElementById("accountType").parentElement.style.display = mode === "signup" ? "" : "none";
+  document.getElementById("accountPassword").autocomplete = mode === "signup" ? "new-password" : "current-password";
+}
+document.getElementById("openSignIn").addEventListener("click", () => showAccount("signin"));
+document.getElementById("openSignUp").addEventListener("click", () => showAccount("signup"));
+document.querySelectorAll('[data-i18n="expressInterest"]').forEach(el => {
+  el.addEventListener("click", e => { e.preventDefault(); showAccount("signup"); document.getElementById("accountType").value = "creator"; });
+});
+document.getElementById("closeAccount").addEventListener("click", () => accountModal.classList.add("hidden"));
+accountModal.addEventListener("click", e => { if (e.target === accountModal) accountModal.classList.add("hidden"); });
+switchMode.addEventListener("click", () => showAccount(accountMode === "signup" ? "signin" : "signup"));
+
+accountForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  accountMessage.textContent = "Please wait…";
+  accountSubmit.disabled = true;
+  const email = document.getElementById("accountEmail").value.trim();
+  const password = document.getElementById("accountPassword").value;
+  try {
+    if (accountMode === "signup") {
+      const accountType = document.getElementById("accountType").value;
+      const { data, error } = await supabaseClient.auth.signUp({
+        email, password,
+        options: {
+          emailRedirectTo: "https://renaldo182003-rgb.github.io/vybex-website/",
+          data: { account_type_requested: accountType }
+        }
+      });
+      if (error) throw error;
+      accountMessage.textContent = data.session
+        ? "Account created. You are signed in."
+        : "Registration received. Confirm your email using the link sent to your inbox.";
+    } else {
+      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      accountMessage.textContent = "You are signed in successfully.";
+    }
+  } catch (err) {
+    accountMessage.textContent = err.message || "Something went wrong. Please try again.";
+  } finally {
+    accountSubmit.disabled = false;
+  }
+});
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_IN" && session) {
+    accountMessage.textContent = "Signed in as " + (session.user.email || "your account") + ".";
+  }
+});
+</script>
+
 </body></html>
